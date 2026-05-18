@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>나만의 저당 주방 🍫</title>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --beige:#F5EFE0;
+  --beige2:#EDE3CC;
+  --mint:#7DC9B8;
+  --mint-light:#C8EBE4;
+  --mint-dark:#4FA898;
+  --brown:#7A4F2A;
+  --brown-light:#C4935A;
+  --cream:#FFFBF3;
+  --red-soft:#F28B7D;
+  --green-soft:#7DC87A;
+  --yellow:#F5C842;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+  font-family:'Noto Sans KR',sans-serif;
+  background:var(--beige);
+  background-image:
+    radial-gradient(circle at 20% 20%,rgba(125,201,184,.15) 0%,transparent 50%),
+    radial-gradient(circle at 80% 80%,rgba(245,200,66,.10) 0%,transparent 50%);
+  min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;
+  padding:0 0 40px;
+}
+
+/* ── 헤더 ── */
+.header{
+  width:100%;max-width:520px;
+  background:linear-gradient(135deg,var(--mint-dark),var(--mint));
+  padding:18px 20px 16px;
+  display:flex;align-items:center;gap:12px;
+  position:relative;overflow:hidden;
+  border-radius:0 0 24px 24px;
+  box-shadow:0 4px 20px rgba(79,168,152,.3);
+}
+.header::after{content:'';position:absolute;right:-20px;top:-20px;width:100px;height:100px;border-radius:50%;background:rgba(255,255,255,.1);}
+.h-chef{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.25);border:3px solid rgba(255,255,255,.45);display:flex;align-items:center;justify-content:center;font-size:1.9rem;flex-shrink:0;position:relative;z-index:1;}
+.h-info{position:relative;z-index:1;}
+.h-info h1{font-family:'Jua',cursive;color:white;font-size:1.25rem;text-shadow:0 1px 4px rgba(0,0,0,.15);}
+.h-info p{color:rgba(255,255,255,.85);font-size:.73rem;margin-top:2px;}
+
+/* ── 태블릿 ── */
+.tablet-wrap{width:100%;max-width:520px;padding:14px 14px 0;}
+.tablet{background:var(--beige2);border-radius:22px;border:6px solid #C4B090;box-shadow:0 8px 32px rgba(100,70,40,.2),inset 0 1px 0 rgba(255,255,255,.35);overflow:hidden;}
+.tablet-bar{background:#B8A47C;padding:6px 0;display:flex;align-items:center;justify-content:center;}
+.t-cam{width:7px;height:7px;border-radius:50%;background:#8A7860;border:1px solid #7A6850;}
+.t-screen{background:var(--cream);padding:16px;min-height:480px;}
+
+/* ── 스텝 ── */
+.steps{display:flex;align-items:center;justify-content:center;margin-bottom:16px;}
+.si{display:flex;flex-direction:column;align-items:center;gap:3px;}
+.si-d{width:30px;height:30px;border-radius:50%;background:#DDD4C0;color:#AAA;font-family:'Jua',cursive;font-size:.78rem;display:flex;align-items:center;justify-content:center;border:2.5px solid #C8BDA8;transition:all .3s;}
+.si-d.done{background:var(--mint);color:white;border-color:var(--mint-dark);}
+.si-d.cur{background:var(--brown-light);color:white;border-color:var(--brown);box-shadow:0 0 0 4px rgba(196,147,90,.2);}
+.si-l{font-size:.6rem;color:#BBB;font-weight:600;max-width:48px;text-align:center;}
+.si-l.cur{color:var(--brown);font-weight:700;}
+.si-line{width:20px;height:3px;background:#DDD4C0;margin-bottom:18px;border-radius:2px;transition:background .3s;}
+.si-line.done{background:var(--mint);}
+
+/* ── 스크린 카드 ── */
+.sc{animation:fadeUp .3s ease;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+.sc-title{font-family:'Jua',cursive;font-size:.98rem;color:var(--brown);margin-bottom:3px;}
+.sc-sub{font-size:.73rem;color:#BBB;margin-bottom:14px;}
+
+/* ── 재료 선택 ── */
+.i-sec{margin-bottom:13px;}
+.i-lbl{display:flex;align-items:center;gap:6px;font-size:.8rem;font-weight:700;color:var(--brown);margin-bottom:7px;}
+.i-num{width:20px;height:20px;border-radius:50%;background:var(--mint);color:white;font-size:.66rem;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.c-pair{display:flex;gap:8px;}
+.c-btn{
+  flex:1;background:white;border-radius:14px;border:2.5px solid var(--beige2);
+  padding:13px 8px 11px;cursor:pointer;text-align:center;
+  transition:all .2s;display:flex;flex-direction:column;align-items:center;gap:5px;
+  position:relative;
+}
+.c-btn:hover{transform:translateY(-2px);box-shadow:0 5px 16px rgba(100,70,40,.1);border-color:var(--mint-light);}
+.c-btn.pa{border-color:var(--red-soft);background:#FFF5F4;box-shadow:0 0 0 3px rgba(242,139,125,.13);}
+.c-btn.pb{border-color:var(--green-soft);background:#F4FFF4;box-shadow:0 0 0 3px rgba(125,200,122,.13);}
+.c-btn.pa::after{content:'✗';position:absolute;top:6px;right:7px;color:var(--red-soft);font-weight:900;font-size:.82rem;}
+.c-btn.pb::after{content:'✓';position:absolute;top:6px;right:7px;color:var(--green-soft);font-weight:900;font-size:.82rem;}
+.c-img{width:56px;height:56px;border-radius:50%;background:var(--beige);border:2px solid var(--beige2);display:flex;align-items:center;justify-content:center;font-size:1.9rem;transition:transform .2s;}
+.c-btn:hover .c-img{transform:scale(1.07);}
+.c-btn.pa .c-img{background:#FFF0EE;border-color:#F9C4BE;}
+.c-btn.pb .c-img{background:#EEFFF0;border-color:#BCEEBE;}
+.c-name{font-size:.8rem;font-weight:700;color:#444;}
+.c-desc{font-size:.67rem;color:#AAA;line-height:1.4;}
+
+/* ── 믹싱 ── */
+.bowl-wrap{width:100px;height:76px;margin:0 auto 12px;position:relative;display:flex;align-items:center;justify-content:center;}
+.bowl-emoji{font-size:4.5rem;filter:drop-shadow(0 3px 5px rgba(0,0,0,.1));}
+.steam-row{position:absolute;top:-8px;display:flex;gap:6px;}
+.stm{font-size:.85rem;animation:stmUp 2s infinite;}
+.stm:nth-child(2){animation-delay:.3s;}.stm:nth-child(3){animation-delay:.6s;}
+@keyframes stmUp{0%{opacity:0;transform:translateY(0);}50%{opacity:.7;}100%{opacity:0;transform:translateY(-14px);}}
+.mx-list{display:flex;flex-direction:column;gap:8px;}
+.mx-item{display:flex;align-items:center;gap:9px;background:white;border-radius:12px;padding:9px 12px;border:1.5px solid var(--beige2);transition:all .3s;}
+.mx-item.cur{border-color:var(--mint);background:var(--mint-light);}
+.mx-item.done{border-color:#C8E8C0;background:#F4FFF4;}
+.mx-n{width:20px;height:20px;border-radius:50%;background:#DDD4C0;color:#AAA;font-size:.66rem;font-weight:700;display:flex;align-items:center;justify-content:center;transition:all .3s;}
+.mx-item.cur .mx-n{background:var(--mint-dark);color:white;}
+.mx-item.done .mx-n{background:var(--green-soft);color:white;}
+.mx-ic{font-size:1.25rem;flex-shrink:0;}
+.mx-t h4{font-size:.78rem;font-weight:700;color:#333;}
+.mx-t p{font-size:.68rem;color:#AAA;margin-top:1px;}
+
+/* ── 전자레인지 ── */
+.mw-scene{
+  background:linear-gradient(160deg,#E4EDE4,#D4E8D0);
+  border-radius:18px;padding:14px;border:2px solid #BCDABC;text-align:center;position:relative;overflow:hidden;
+}
+.mw-scene::before{
+  content:'';position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.45),rgba(255,255,255,.45)),
+    repeating-linear-gradient(0deg,transparent,transparent 15px,rgba(160,200,150,.18) 15px,rgba(160,200,150,.18) 16px),
+    repeating-linear-gradient(90deg,transparent,transparent 15px,rgba(160,200,150,.18) 15px,rgba(160,200,150,.18) 16px);
+  border-radius:16px;
+}
+.mw-body{display:inline-block;position:relative;z-index:1;background:linear-gradient(160deg,#6A7A68,#484E46);border-radius:14px;border:3px solid #383E36;padding:11px;box-shadow:0 6px 18px rgba(0,0,0,.3);}
+.mw-knobs{display:flex;gap:5px;justify-content:flex-end;margin-bottom:7px;}
+.mw-knob{width:11px;height:11px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#AAA,#555);border:1.5px solid #333;}
+.mw-knob.on{background:radial-gradient(circle at 35% 35%,#7DC9B8,#4FA898);animation:knOn 1s infinite;}
+@keyframes knOn{0%,100%{box-shadow:0 0 4px rgba(125,201,184,.5);}50%{box-shadow:0 0 10px rgba(125,201,184,.9);}}
+.mw-win{width:134px;height:90px;margin:0 auto;background:#111;border-radius:8px;border:3px solid #555;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;box-shadow:inset 0 0 18px rgba(125,201,184,.12);}
+.mw-glow{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 90%,rgba(125,201,184,.28) 0%,transparent 65%);animation:glow 1.5s infinite;}
+@keyframes glow{0%,100%{opacity:.4;}50%{opacity:1;}}
+.mw-food{font-size:2.7rem;position:relative;z-index:1;animation:foodP 2s ease-in-out infinite;filter:drop-shadow(0 0 5px rgba(125,201,184,.3));}
+@keyframes foodP{0%,100%{transform:scale(1);}50%{transform:scale(1.08);}}
+.mw-disp{background:#1A1A1A;border-radius:5px;padding:3px 8px;color:#7DC9B8;font-family:monospace;font-size:.78rem;font-weight:700;display:inline-block;margin-top:5px;border:1px solid #333;}
+.stm-row2{display:flex;gap:10px;justify-content:center;margin-bottom:4px;position:relative;z-index:1;}
+.prog-wrap{margin-top:10px;position:relative;z-index:1;}
+.prog-lbl{display:flex;justify-content:space-between;font-size:.7rem;color:#6A8A6A;margin-bottom:4px;font-weight:600;}
+.prog-track{background:rgba(255,255,255,.5);border-radius:20px;height:9px;overflow:hidden;border:1px solid #BCDABC;}
+.prog-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,var(--mint-dark),var(--mint));transition:width .4s;}
+
+/* ── 결과 ── */
+.res-wrap{text-align:center;animation:popIn .5s cubic-bezier(.34,1.56,.64,1);}
+@keyframes popIn{from{opacity:0;transform:scale(.82);}to{opacity:1;transform:scale(1);}}
+.res-plate{font-size:5rem;margin:8px 0;animation:plateF 2s ease infinite;filter:drop-shadow(0 4px 8px rgba(0,0,0,.12));}
+@keyframes plateF{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+.grade-ring{width:76px;height:76px;border-radius:50%;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-family:'Jua',cursive;font-size:2.1rem;color:white;box-shadow:0 4px 14px rgba(0,0,0,.18);}
+.res-title{font-family:'Jua',cursive;font-size:1.2rem;color:var(--brown);margin-bottom:5px;}
+.res-desc{font-size:.78rem;color:#777;line-height:1.65;margin-bottom:14px;}
+.res-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:12px;}
+.rg{background:white;border-radius:13px;padding:11px;text-align:center;border:1.5px solid var(--beige2);}
+.rg-i{font-size:1.3rem;}.rg-l{font-size:.66rem;color:#BBB;margin-top:2px;}.rg-v{font-size:.9rem;font-weight:700;color:#333;margin-top:2px;}
+.recap{background:white;border-radius:13px;padding:12px;text-align:left;margin-bottom:12px;border:1.5px solid var(--beige2);}
+.recap h4{font-size:.78rem;font-weight:700;color:var(--brown);margin-bottom:8px;}
+.rr{display:flex;align-items:center;gap:7px;margin-bottom:6px;font-size:.76rem;}
+.rr-ic{font-size:.95rem;width:20px;text-align:center;flex-shrink:0;}
+.rr-nm{flex:1;color:#555;font-weight:600;}
+.rr-tg{font-size:.63rem;font-weight:700;padding:2px 7px;border-radius:8px;}
+.tg-g{background:#D8F5D8;color:#1A6A1A;}.tg-b{background:#FFE8E6;color:#C0302A;}
+.tip{background:linear-gradient(135deg,#FFFAEC,#FFF5D0);border:1.5px solid #F5D878;border-radius:13px;padding:11px 13px;font-size:.74rem;color:#7A5800;line-height:1.6;margin-bottom:12px;}
+
+/* ── 버튼 ── */
+.btn-row{display:flex;gap:8px;margin-top:13px;}
+.btn{flex:1;padding:12px;border-radius:12px;border:none;font-size:.84rem;font-weight:700;cursor:pointer;transition:all .2s;font-family:'Noto Sans KR',sans-serif;}
+.btn-m{background:linear-gradient(135deg,var(--mint-dark),var(--mint));color:white;box-shadow:0 4px 12px rgba(79,168,152,.28);}
+.btn-m:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(79,168,152,.38);}
+.btn-m:disabled{opacity:.32;cursor:not-allowed;transform:none!important;}
+.btn-s{background:var(--beige2);color:#888;}
+.retry{width:100%;padding:13px;border-radius:14px;border:none;background:linear-gradient(135deg,var(--mint-dark),var(--mint));color:white;font-family:'Jua',cursive;font-size:.98rem;cursor:pointer;box-shadow:0 4px 13px rgba(79,168,152,.32);transition:all .2s;}
+.retry:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(79,168,152,.42);}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="h-chef">👨‍🍳</div>
+  <div class="h-info">
+    <h1>나만의 저당 주방</h1>
+    <p>건강한 재료를 골라 브라우니를 완성해봐요!</p>
+  </div>
+</div>
+
+<div class="tablet-wrap">
+<div class="tablet">
+  <div class="tablet-bar"><div class="t-cam"></div></div>
+  <div class="t-screen">
+
+    <div class="steps" id="stepBar">
+      <div class="si"><div class="si-d cur" id="sd1">1</div><div class="si-l cur" id="sl1">재료 준비</div></div>
+      <div class="si-line" id="sln1"></div>
+      <div class="si"><div class="si-d" id="sd2">2</div><div class="si-l" id="sl2">믹싱</div></div>
+      <div class="si-line" id="sln2"></div>
+      <div class="si"><div class="si-d" id="sd3">3</div><div class="si-l" id="sl3">굽기</div></div>
+      <div class="si-line" id="sln3"></div>
+      <div class="si"><div class="si-d" id="sd4">4</div><div class="si-l" id="sl4">완성!</div></div>
+    </div>
+
+    <div id="stageArea"></div>
+
+  </div>
+</div>
+</div>
+
+<script>
+const ingredients=[
+  {name:"단맛 재료",icon:"🍬",choices:[
+    {name:"설탕",      desc:"달콤한 맛을 내는\n가장 흔한 재료",   emoji:"🟫",sugar:50,tag:"high"},
+    {name:"알룰로스",  desc:"식물에서 얻은\n천연 감미료",         emoji:"🌿",sugar:1, tag:"low"},
+  ]},
+  {name:"초콜릿 재료",icon:"🍫",choices:[
+    {name:"우유 초콜릿",desc:"달콤하고 부드러운\n밀크 초콜릿",    emoji:"🍫",sugar:28,tag:"high"},
+    {name:"다크초콜릿", desc:"쌉싸름하고 진한\n초콜릿",           emoji:"🖤",sugar:8, tag:"low"},
+  ]},
+  {name:"파우더 재료",icon:"🫘",choices:[
+    {name:"초코 시럽",   desc:"달달하게 뿌리는\n초콜릿 시럽",     emoji:"🍯",sugar:20,tag:"high"},
+    {name:"카카오파우더",desc:"쌉싸름한 초콜릿\n향 가루",         emoji:"🫘",sugar:2, tag:"low"},
+  ]},
+  {name:"지방 재료",icon:"🥄",choices:[
+    {name:"버터",       desc:"고소하고 진한\n크림 버터",           emoji:"🧈",sugar:1, tag:"high"},
+    {name:"땅콩버터",   desc:"고소하고 든든한\n넛 버터",           emoji:"🥜",sugar:0, tag:"low"},
+  ]},
+];
+
+const grades={
+  A:{label:"S급 셰프! 🏆",color:"#27AE60",bg:"linear-gradient(135deg,#1E8449,#27AE60)",
+     desc:"완벽한 저당 브라우니 완성! 모든 재료를 건강하게 골랐어요. 이렇게 먹으면 치아도 건강하고 몸도 가뿐해요!",
+     tip:"오늘 만든 레시피가 바로 선생님이 준비한 저당 브라우니 레시피예요 😊"},
+  B:{label:"건강 요리사! ⭐",color:"#2980B9",bg:"linear-gradient(135deg,#1F618D,#2980B9)",
+     desc:"잘했어요! 대부분 건강한 재료를 골랐어요. 한 가지만 더 바꾸면 S급이 될 수 있어요!",
+     tip:"어떤 재료를 바꾸면 좋을까요? 다시 도전해서 S급에 도전해봐요!"},
+  C:{label:"요리 견습생! 🌟",color:"#D35400",bg:"linear-gradient(135deg,#BA4A00,#D35400)",
+     desc:"절반은 건강하게 골랐어요! 당이 높은 재료가 아직 남아있어요. 다시 도전해볼까요?",
+     tip:"단맛 재료와 초콜릿 재료를 다시 살펴봐요. 어떤 게 더 건강할까요?"},
+  D:{label:"당 폭탄 요리사… 💣",color:"#C0392B",bg:"linear-gradient(135deg,#A93226,#C0392B)",
+     desc:"이 브라우니는 당이 정말 많이 들어있어요! 충치균이 잔뜩 좋아하겠는걸요?",
+     tip:"모든 재료를 다시 살펴봐요. 더 건강한 재료를 찾아서 다시 도전!"},
+};
+
+let chosen=[null,null,null,null],stage=1,mxStep=0,ival=null;
+const totalSugar=()=>chosen.reduce((a,c)=>a+(c?c.sugar:0),0);
+const getGrade=s=>s<=12?'A':s<=28?'B':s<=50?'C':'D';
+
+function setStep(s){
+  [1,2,3,4].forEach(i=>{
+    const d=document.getElementById('sd'+i);
+    const l=document.getElementById('sl'+i);
+    if(i<s){d.className='si-d done';d.textContent='✓';}
+    else if(i===s){d.className='si-d cur';d.textContent=i;}
+    else{d.className='si-d';d.textContent=i;}
+    l.className='si-l'+(i===s?' cur':'');
+    if(i<4) document.getElementById('sln'+i).className='si-line'+(i<s?' done':'');
+  });
+}
+
+/* ── S1 재료 선택 ── */
+function renderS1(){
+  setStep(1);
+  const A=document.getElementById('stageArea');
+  let h=`<div class="sc"><div class="sc-title">🧺 재료 준비</div><div class="sc-sub">4가지 재료를 각각 하나씩 골라봐요!</div>`;
+  ingredients.forEach((ingr,idx)=>{
+    const sel=chosen[idx];
+    h+=`<div class="i-sec"><div class="i-lbl"><span class="i-num">${idx+1}</span>${ingr.icon} ${ingr.name}</div><div class="c-pair">`;
+    ingr.choices.forEach((ch,ci)=>{
+      let cls='c-btn';
+      if(sel&&sel.name===ch.name) cls+=ci===0?' pa':' pb';
+      h+=`<button class="${cls}" onclick="pick(${idx},${ci})">
+        <div class="c-img">${ch.emoji}</div>
+        <div class="c-name">${ch.name}</div>
+        <div class="c-desc">${ch.desc.replace(/\n/g,'<br>')}</div>
+      </button>`;
+    });
+    h+=`</div></div>`;
+  });
+  const ok=chosen.every(c=>c!==null);
+  h+=`<div class="btn-row"><button class="btn btn-m" id="goMix" onclick="goS2()" ${ok?'':'disabled'}>반죽 시작하기 →</button></div></div>`;
+  A.innerHTML=h;
+}
+function pick(ii,ci){chosen[ii]=ingredients[ii].choices[ci];renderS1();}
+
+/* ── S2 믹싱 ── */
+function goS2(){stage=2;mxStep=0;setStep(2);renderS2();}
+const mixDefs=[
+  {icon:"🍫",title:"초콜릿 녹이기",desc:"전자레인지 30초씩 두 번! 저어가며 녹여요."},
+  {icon:"🥚",title:"계란 넣기",    desc:"볼에 계란 하나를 깨서 잘 섞어요."},
+  {icon:null,title:()=>`${chosen[3]?chosen[3].name:''} 넣기`,desc:()=>`${chosen[3]?chosen[3].name:''} 한 티스푼을 넣고 섞어요.`},
+  {icon:null,title:()=>`${chosen[2]?chosen[2].name:''} 넣기`,desc:()=>`${chosen[2]?chosen[2].name:''} 한 티스푼을 넣어요.`},
+  {icon:null,title:()=>`${chosen[0]?chosen[0].name:''} 넣고 마무리`,desc:"골고루 섞으면 반죽 완성!"},
+];
+function getMxIcon(i){
+  if(i===2) return chosen[3]?chosen[3].emoji:'🥄';
+  if(i===3) return chosen[2]?chosen[2].emoji:'🫘';
+  if(i===4) return chosen[0]?chosen[0].emoji:'🍬';
+  return mixDefs[i].icon;
+}
+function renderS2(){
+  let h=`<div class="sc"><div class="sc-title">🥣 믹싱 및 반죽</div><div class="sc-sub">재료를 순서대로 넣고 섞어요!</div>
+    <div class="bowl-wrap"><div class="steam-row"><span class="stm">✨</span><span class="stm">✨</span><span class="stm">✨</span></div><div class="bowl-emoji">🥣</div></div>
+    <div class="mx-list">`;
+  mixDefs.forEach((s,i)=>{
+    const cls='mx-item'+(i<mxStep?' done':i===mxStep?' cur':'');
+    const title=typeof s.title==='function'?s.title():s.title;
+    const desc=typeof s.desc==='function'?s.desc():s.desc;
+    h+=`<div class="${cls}"><div class="mx-n">${i<mxStep?'✓':(i+1)}</div><div class="mx-ic">${getMxIcon(i)}</div><div class="mx-t"><h4>${title}</h4><p>${desc}</p></div></div>`;
+  });
+  h+=`</div>`;
+  if(mxStep<mixDefs.length){
+    h+=`<div class="btn-row"><button class="btn btn-s" onclick="goS1()">← 재료 다시 선택</button><button class="btn btn-m" onclick="nextMx()">✅ 다음 단계</button></div>`;
+  } else {
+    h+=`<div class="tip" style="margin-top:12px;">👏 반죽 완성! 이제 전자레인지에 넣을 시간이에요!</div><div class="btn-row"><button class="btn btn-m" onclick="goS3()">📱 전자레인지에 넣기 →</button></div>`;
+  }
+  h+=`</div>`;
+  document.getElementById('stageArea').innerHTML=h;
+}
+function nextMx(){if(mxStep<mixDefs.length)mxStep++;renderS2();}
+function goS1(){stage=1;setStep(1);renderS1();}
+
+/* ── S3 전자레인지 ── */
+function goS3(){
+  stage=3;setStep(3);
+  document.getElementById('stageArea').innerHTML=`<div class="sc">
+    <div class="sc-title">📱 전자레인지 굽기</div>
+    <div class="sc-sub">1분 30초! 맛있는 냄새가 솔솔~</div>
+    <div class="mw-scene">
+      <div class="stm-row2"><span class="stm" style="font-size:1.1rem">💨</span><span class="stm" style="font-size:1.1rem;animation-delay:.3s">💨</span><span class="stm" style="font-size:1.1rem;animation-delay:.6s">💨</span></div>
+      <div class="mw-body">
+        <div class="mw-knobs"><div class="mw-knob on"></div><div class="mw-knob on"></div><div class="mw-knob"></div></div>
+        <div class="mw-win"><div class="mw-glow"></div><div class="mw-food">🍫</div></div>
+        <div class="mw-disp">1:30</div>
+      </div>
+      <div class="prog-wrap">
+        <div class="prog-lbl"><span>굽는 중...</span><span id="pt">0%</span></div>
+        <div class="prog-track"><div class="prog-fill" id="pf" style="width:0%"></div></div>
+      </div>
+    </div>
+    <div class="tip" style="margin-top:12px;">💡 오늘 선택한 재료를 다시 떠올려봐요! 어떤 재료가 정답이었을까요?</div>
+  </div>`;
+  let p=0;
+  ival=setInterval(()=>{
+    p+=2;
+    const pf=document.getElementById('pf'),pt=document.getElementById('pt');
+    if(pf) pf.style.width=p+'%';
+    if(pt) pt.textContent=p+'%';
+    if(p>=100){clearInterval(ival);setTimeout(goS4,600);}
+  },60);
+}
+
+/* ── S4 결과 ── */
+function goS4(){
+  stage=4;setStep(4);
+  const s=totalSugar(),g=getGrade(s),gi=grades[g];
+  const cubes=Math.round(s/4),good=chosen.filter(c=>c&&c.tag==='low').length;
+  const pct=Math.round(s/50*100);
+  const dish={A:'🍫',B:'🧁',C:'🍰',D:'💣'}[g];
+  let rows='';
+  ingredients.forEach((ingr,i)=>{
+    const c=chosen[i];if(!c)return;
+    const ok=c.tag==='low';
+    rows+=`<div class="rr"><span class="rr-ic">${c.emoji}</span><span class="rr-nm">${ingr.name}: <strong>${c.name}</strong></span><span class="rr-tg ${ok?'tg-g':'tg-b'}">${ok?'✓ 저당':'✗ 고당'}</span></div>`;
+  });
+  document.getElementById('stageArea').innerHTML=`<div class="sc res-wrap">
+    <div class="grade-ring" style="background:${gi.bg}">${g}</div>
+    <div class="res-plate">${dish}</div>
+    <div class="res-title">${gi.label}</div>
+    <div class="res-desc">${gi.desc}</div>
+    <div class="res-grid">
+      <div class="rg"><div class="rg-i">🧊</div><div class="rg-l">각설탕 수</div><div class="rg-v" style="color:#C0392B">${cubes}개</div></div>
+      <div class="rg"><div class="rg-i">📊</div><div class="rg-l">하루 권장 대비</div><div class="rg-v">${pct}%</div></div>
+      <div class="rg"><div class="rg-i">✅</div><div class="rg-l">저당 선택</div><div class="rg-v" style="color:#27AE60">${good} / 4</div></div>
+      <div class="rg"><div class="rg-i">🏅</div><div class="rg-l">최종 등급</div><div class="rg-v" style="color:${gi.color}">${g}등급</div></div>
+    </div>
+    <div class="recap"><h4>📋 내가 선택한 재료</h4>${rows}</div>
+    <div class="tip">💡 ${gi.tip}</div>
+    <button class="retry" onclick="restart()">🔄 다시 도전하기!</button>
+  </div>`;
+}
+
+function restart(){chosen=[null,null,null,null];stage=1;mxStep=0;if(ival)clearInterval(ival);renderS1();}
+renderS1();
+</script>
+</body>
+</html>
